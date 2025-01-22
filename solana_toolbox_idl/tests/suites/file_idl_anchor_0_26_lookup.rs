@@ -9,10 +9,11 @@ pub async fn run() {
         read_to_string("./tests/fixtures/dummy_idl_anchor_0_26.json").unwrap();
     let idl = ToolboxIdl::try_from_str(&idl_string).unwrap();
     // Lookup error by code
-    assert_eq!("MarketIsFrozen", idl.lookup_error_by_code(6004).unwrap().name);
+    let lookup_error = idl.lookup_error_by_code(6004).unwrap();
+    assert_eq!("MarketIsFrozen", lookup_error.name);
     assert_eq!(
         "This market is currently frozen. Please try again later.",
-        idl.lookup_error_by_code(6004).unwrap().msg,
+        lookup_error.msg,
     );
     // Lookup instructions and print them
     let lookup_instructions = idl.lookup_instructions().unwrap();
