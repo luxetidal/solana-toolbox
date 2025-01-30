@@ -27,7 +27,5 @@ pub async fn run() {
     for program_error in idl.program_errors.values() {
         program_error.print();
     }
-    eprintln!("IDL:{:#?}", idl);
-    panic!("LOL");
     //let dada = let
 }
