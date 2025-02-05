@@ -91,6 +91,6 @@ impl ToolboxEndpoint {
         let mut keypairs = signers.to_owned();
         keypairs.push(payer);
         transaction.partial_sign(&keypairs, self.get_latest_blockhash().await?);
-        self.process_transaction(transaction).await
+        self.process_transaction(&transaction).await
     }
 }
