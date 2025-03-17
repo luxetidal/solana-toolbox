@@ -10,7 +10,7 @@ use crate::toolbox_cli_utils::ToolboxCliUtils;
 
 #[derive(Debug, Clone, Args)]
 pub struct ToolboxCliCommandSearchAddressesArgs {
-    program_address: String,
+    program_id: String,
     data_len: Option<usize>,
     // data_chunks: Vec<String>,
     // TODO - this should support memcpm
@@ -22,9 +22,9 @@ impl ToolboxCliCommandSearchAddressesArgs {
         config: &Config,
     ) -> Result<(), ToolboxCliError> {
         let mut endpoint = ToolboxCliUtils::new_endpoint(config)?;
-        let program_address = Pubkey::from_str(&self.program_address).unwrap();
+        let program_id = Pubkey::from_str(&self.program_id).unwrap();
         let addresses = endpoint
-            .search_addresses(&program_address, self.data_len, &[])
+            .search_addresses(&program_id, self.data_len, &[])
             .await?;
         let json = json!(addresses
             .iter()
