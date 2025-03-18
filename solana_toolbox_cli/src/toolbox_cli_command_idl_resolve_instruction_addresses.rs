@@ -38,7 +38,7 @@ impl ToolboxCliCommandIdlResolveInstructionAddressesArgs {
                     .insert(key.to_string(), Pubkey::from_str(value)?);
             } else {
                 return Err(ToolboxCliError::Custom(
-                    "Invalid account key-value".to_string(),
+                    "Invalid account key, expected: name:key".to_string(),
                 ));
             }
         }
