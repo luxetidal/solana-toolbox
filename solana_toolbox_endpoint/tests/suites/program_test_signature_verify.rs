@@ -32,10 +32,14 @@ pub async fn run() {
         endpoint.get_latest_blockhash().await.unwrap(),
     )
     .unwrap();
-    endpoint
-        .simulate_transaction(transaction.clone(), false)
-        .await
-        .unwrap();
+    assert_eq!(
+        None,
+        endpoint
+            .simulate_transaction(transaction.clone(), false)
+            .await
+            .unwrap()
+            .error
+    );
     endpoint
         .simulate_transaction(transaction.clone(), true)
         .await
